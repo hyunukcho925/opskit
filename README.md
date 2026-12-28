@@ -11,6 +11,7 @@ Shared helpers for the local Task Scheduler jobs under `C:\dev`.
 | `opskit.env` | `read(path)` parses a KEY=VALUE `.env` (comments, `export `, surrounding quotes). `load(*paths, override=False)` also copies keys into `os.environ` (existing keys win unless `override`). `get(key, default, paths)`. |
 | `opskit.telegram` | `send(text, *, chat_id, token, parse_mode, timeout, silent, disable_preview) -> bool`. Defaults from `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`. Splits >4000 chars on line boundaries, retries a parse_mode 400 once as plain text, never raises. `brief(text, lines=8, width=120, log=None)` caps a message: first line + at most `lines` lines trimmed to `width`, then `… 외 K건 (로그: <log>)` (owner rule: Telegram says only what went wrong). |
 | `opskit.jev` | Shared copy of the Jev (TypeSafe System One) evaluator, incl. image `assets=`. |
+| `opskit.naver` | `blog_found(query, log_no, key_id, key, pages=5) -> bool`: is the post in the first pages x 20 results of the NAVER API HUB blog search. `blog_page(...)` returns one page. Raises on HTTP errors. |
 
 ## Install
 

@@ -10,7 +10,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from opskit import env, telegram  # noqa: E402
+from opskit import env, naver, telegram  # noqa: E402
 
 
 def test_env_parsing():
@@ -34,6 +34,22 @@ def test_env_parsing():
             for k in list(os.environ):
                 if k.startswith("OPSKIT_"):
                     del os.environ[k]
+
+
+def test_blog_found_pages():
+    def run(hit_at, total, pages=5):
+        starts = []
+
+        def page(query, key_id, key, start=1, timeout=20):
+            starts.append(start)
+            return [{"link": f"https://blog.naver.com/x/{n}"} for n in range(start, min(start + 20, total + 1))]
+        with mock.patch.object(naver, "blog_page", page), mock.patch.object(naver.time, "sleep"):
+            return naver.blog_found("q", str(hit_at), "id", "key", pages), starts
+    assert run(5, 200) == (True, [1])
+    assert run(65, 200) == (True, [1, 21, 41, 61])          # stops on the page that has it
+    assert run(101, 200) == (False, [1, 21, 41, 61, 81])     # same top-100 window as before
+    assert run(30, 200, pages=1) == (False, [1])
+    assert run(99, 33) == (False, [1, 21])                   # short page: no more results
 
 
 def test_split_text():
