@@ -22,7 +22,6 @@ from opskit import env, telegram
 SITES = {  # worker name -> base URL
     'houseprice-web': 'https://www.houseprice.co.kr',
     'nstoreprice-web': 'https://www.nstoreprice.co.kr',
-    'pricetory-web': 'https://www.pricetory.co.kr',
 }
 ENV_FILES = (Path(r'C:\dev\dashboard\dashboard-web\.env.local'), Path(r'C:\dev\dashboard\dashboard-web\.env'))  # Telegram, as ops-digest
 STATE = Path(os.environ.get('LOCALAPPDATA', '.')) / 'opskit' / 'sitecheck.json'
